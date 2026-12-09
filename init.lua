@@ -1,4 +1,4 @@
--- Long Days - Graphical HUD for Luanti/VoxeLibre
+-- Longer Days - Graphical HUD for Luanti/VoxeLibre
 
 local DAY_SPEED = 18
 local NIGHT_SPEED = 72
@@ -43,7 +43,7 @@ local function update_player(player)
 
 	local is_day, progress, _, total = get_phase()
 
-	local texture = is_day and "long_days_sun.png" or "long_days_moon.png"
+	local texture = is_day and "longer_days_sun.png" or "longer_days_moon.png"
 
 	local amount = math.min(SEGMENTS * 2, math.floor(progress * SEGMENTS * 2))
 
@@ -64,8 +64,8 @@ core.register_on_joinplayer(function(player)
 		type = "statbar",
 		position = { x = 0.5, y = 0 },
 		offset = { x = -120, y = 45 },
-		text = is_day and "long_days_sun.png" or "long_days_moon.png",
-		text2 = "long_days_empty.png",
+		text = is_day and "longer_days_sun.png" or "longer_days_moon.png",
+		text2 = "longer_days_empty.png",
 		number = math.floor(progress * SEGMENTS * 2),
 		item = SEGMENTS * 2,
 		size = { x = 12, y = 16 },
@@ -89,7 +89,7 @@ core.register_on_joinplayer(function(player)
 		label = label,
 	}
 
-	core.log("action", string.format("[long_days] %s joined. Day: 40 min, Night: 10 min", name))
+	core.log("action", string.format("[longer_days] %s joined. Day: 40 min, Night: 10 min", name))
 end)
 
 core.register_on_leaveplayer(function(player)
